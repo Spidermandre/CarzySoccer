@@ -76,11 +76,11 @@ const tests = {
   },
   async 'un tasto: dal menu al tiro usando solo Spazio'() {
     const p = await open({ path: '?modo=untasto' });
-    await p.evaluate(() => { __gioco.data.opt.scan = 0.35; });
+    await p.evaluate(() => { __gioco.data.opt.scan = 0.9; });
     const until = async (f, t = 30000) => { const end = Date.now() + t; while (Date.now() < end) { if (await p.evaluate(f)) return; await p.waitForTimeout(20); } throw new Error('scansione bloccata: ' + f); };
-    await until(() => document.querySelector('#gioca').classList.contains('scan')); await p.keyboard.press('Space');
+    await until(() => document.querySelector('#gioca').classList.contains('scan')); await p.waitForTimeout(50); await p.keyboard.press('Space');
     await p.phase('mira');
-    for (const want of ['Angolo destro', 'Bassa', 'Media', 'Tira']) { await until(`document.querySelector('#u-voci .ora')?.textContent === '${want}'`); await p.waitForTimeout(want === 'Tira' ? 310 : 310); await until(`document.querySelector('#u-voci .ora')?.textContent === '${want}'`); await p.keyboard.press('Space'); }
+    for (const want of ['Angolo destro', 'Bassa', 'Media', 'Tira']) { await until(`document.querySelector('#u-voci .ora')?.textContent === '${want}'`); await p.waitForTimeout(320); await until(`document.querySelector('#u-voci .ora')?.textContent === '${want}'`); await p.keyboard.press('Space'); }
     await p.waitForFunction(() => ['volo', 'esito'].includes(__gioco.stato().fase));
     assert.ok((await p.st()).mira[0] > 3);
     await p.done();
