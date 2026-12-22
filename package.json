@@ -1,0 +1,12 @@
+{
+  "name": "carzysoccer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rigori e punizioni in un campionato di cartapesta",
+  "scripts": {
+    "start": "node tests/server.mjs",
+    "test": "node --test tests/physics.test.mjs",
+    "bilanciamento": "node tests/balance.mjs"
+  }
+}

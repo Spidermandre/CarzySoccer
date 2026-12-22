@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Carzy Soccer</title>
+<meta name="description" content="Rigori e punizioni in un campionato di cartapesta. Si gioca con mouse, dita o tastiera.">
+<meta name="theme-color" content="#1F49D8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carzy Soccer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icona-192.png">
+<link rel="apple-touch-icon" href="img/icona-192.png">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-schermo="home">
+
+<button type="button" class="salta" id="salta">Usa i comandi a pulsanti</button>
+
+<main>
+  <!-- Home -->
+  <section class="schermo home" id="s-home" aria-labelledby="titolo">
+    <div class="home-testo">
+      <h1 id="titolo" tabindex="-1"><span>Carzy</span> <span>Soccer</span></h1>
+      <button type="button" class="b primario" id="gioca">Gioca</button>
+      <p class="prossimo" id="prossimo"></p>
+      <div class="menu">
+        <button type="button" class="b secondario" id="vai-album">Album <small id="conta-album"></small></button>
+        <button type="button" class="b secondario" id="vai-sfida">Sfida ai rigori <small>Tiri e pari</small></button>
+        <button type="button" class="b secondario" id="vai-serie">Serie infinita <small id="record-serie"></small></button>
+        <button type="button" class="b secondario" id="vai-opzioni">Opzioni <small>Comandi e suoni</small></button>
+      </div>
+    </div>
+    <div class="figurina gigante">
+      <div class="finestra" id="vetrina"></div>
+      <p class="targhetta"><b>1</b> Gino Saponetta</p>
+    </div>
+  </section>
+
+  <!-- Album -->
+  <section class="schermo album" id="s-album" aria-labelledby="t-album" hidden>
+    <header class="barra">
+      <h1 id="t-album" tabindex="-1">Album</h1>
+      <p id="stato-album"></p>
+      <button type="button" class="b secondario piccolo" id="chiudi-album">Chiudi</button>
+    </header>
+    <div id="pagine"></div>
+  </section>
+
+  <!-- Partita -->
+  <section class="schermo gioco" id="s-gioco" aria-label="Partita" hidden>
+    <div id="campo" role="application" tabindex="0" aria-label="Campo di gioco" aria-describedby="aiuto-campo">
+      <div id="palco"><canvas id="tela" aria-hidden="true"></canvas></div>
+      <svg id="mirino" aria-hidden="true">
+        <g id="m-croce"><circle class="fuori" r="20"/><circle class="dentro" r="20"/><path class="fuori" d="M-7 0H7M0-7V7"/><path class="dentro" d="M-7 0H7M0-7V7"/></g>
+        <g id="m-anello">
+          <circle class="base" r="66"/>
+          <circle class="buona" r="66" pathLength="100" stroke-dasharray="25 75" stroke-dashoffset="-55"/>
+          <circle class="rossa" r="66" pathLength="100" stroke-dasharray="15 85" stroke-dashoffset="-85"/>
+          <circle class="livello" id="m-livello" r="66" pathLength="100" stroke-dasharray="0 100"/>
+          <path class="fuori" id="m-curva-f"/><path class="dentro" id="m-curva"/>
+        </g>
+        <g id="m-presa"><circle class="fuori" r="46"/><circle class="dentro" r="46"/></g>
+      </svg>
+      <div id="zone" class="zone" role="group" aria-label="Scegli dove tuffarti" hidden></div>
+    </div>
+    <p id="aiuto-campo" class="sr">Frecce per mirare, Maiuscole per passi fini. Tieni premuto Spazio per la potenza e usa sinistra e destra per l’effetto. Rilascia per tirare. Esc mette in pausa.</p>
+
+    <div class="testa">
+    <div class="hud">
+      <button type="button" class="b-pausa" id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg></button>
+      <div class="striscia" id="h-punti"></div>
+      <div class="striscia tiri" id="h-tiri"></div>
+      <div class="striscia vento" id="h-vento" hidden></div>
+      <div class="striscia tempo" id="h-tempo" hidden></div>
+      <button type="button" class="b-pausa" id="muto" aria-label="Silenzia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="onda" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="croce" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+    </div>
+    <div class="consegna" id="consegna"><b id="c-titolo"></b><span id="c-testo"></span></div>
+    <p class="suggerimento" id="suggerimento"></p>
+    </div>
+    <p class="esito" id="scritta" aria-hidden="true"></p>
+    <p class="sottotitolo" id="sottotitolo" aria-hidden="true"></p>
+
+    <form class="comandi" id="comandi" hidden aria-label="Comandi di tiro"></form>
+    <div class="untasto" id="untasto" hidden><p id="u-passo"></p><ul id="u-voci"></ul></div>
+  </section>
+</main>
+
+<!-- Risultato -->
+<dialog id="d-fine" aria-labelledby="f-titolo">
+  <div class="fine-figurina" id="f-figurina"></div>
+  <div class="fine-testo">
+    <h2 id="f-titolo" tabindex="-1"></h2>
+    <p id="f-testo"></p>
+    <p class="premio" id="f-premio" hidden></p>
+    <div class="azioni" id="f-azioni"></div>
+  </div>
+</dialog>
+
+<!-- Avversari -->
+<dialog id="d-rivali" aria-labelledby="r-titolo">
+  <h2 id="r-titolo" tabindex="-1">Contro chi?</h2>
+  <p>Cinque rigori a testa: uno lo tiri, uno lo pari.</p>
+  <div class="rivali" id="rivali"></div>
+  <button type="button" class="b terziario" data-chiudi>Chiudi</button>
+</dialog>
+
+<!-- Pausa e opzioni -->
+<dialog id="d-opzioni" class="lato" aria-labelledby="o-titolo">
+  <h2 id="o-titolo" tabindex="-1">Opzioni</h2>
+  <div class="azioni" id="o-pausa">
+    <button type="button" class="b primario" id="riprendi">Riprendi</button>
+    <button type="button" class="b secondario" id="ricomincia">Ricomincia</button>
+    <button type="button" class="b secondario" id="esci">Esci</button>
+  </div>
+  <div id="o-voci"></div>
+  <div id="o-cancella">
+    <button type="button" class="b terziario" id="cancella">Cancella progressi</button>
+    <div id="conferma" hidden>
+      <p>Stacchiamo tutte le figurine? Non si torna indietro.</p>
+      <button type="button" class="b pericolo" id="cancella-si">Cancella progressi</button>
+      <button type="button" class="b secondario" id="cancella-no">Tieni l’album</button>
+    </div>
+  </div>
+  <button type="button" class="b terziario" id="chiudi-opzioni">Chiudi</button>
+</dialog>
+
+<div id="annunci" class="sr" role="status"></div>
+<div id="esito" class="sr" role="alert"></div>
+<noscript><p class="avviso">Per giocare serve JavaScript attivo.</p></noscript>
+</body>
+</html>
